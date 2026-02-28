@@ -262,10 +262,4 @@ Esto crea la tabla `Ventas` en tu base de datos `RetailDB` de SQL Server.
 
 ---
 
-## 👤 Contacto
-
-Si tienes preguntas sobre este proyecto, puedes encontrarme en [LinkedIn](#).
-
----
-
 *Dataset original: [UCI Online Retail Dataset](https://archive.ics.uci.edu/ml/datasets/Online+Retail)*
