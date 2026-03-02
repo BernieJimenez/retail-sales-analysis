@@ -2,6 +2,13 @@
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![DAX](https://img.shields.io/badge/DAX-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=python&logoColor=white)
+![Marimo](https://img.shields.io/badge/Marimo-6C63FF?style=for-the-badge&logo=python&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-8A2BE2?style=for-the-badge&logo=anthropic&logoColor=white)
+![IBCS](https://img.shields.io/badge/IBCS-2ECC71?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completado-brightgreen?style=for-the-badge)
 
 ## 📌 Descripción del Problema
@@ -195,9 +202,8 @@ El lienzo está organizado en flujo narrativo vertical (1270 × 2500 px):
 
 ## ⚠️ Limitaciones del Análisis
 
-- Los datos PY (año anterior) para 27 de 37 países son estimados con un factor fijo, no datos reales
+- Los datos PY o PA (año anterior) para 27 de 37 países son estimados con un factor fijo, no datos reales
 - Las devoluciones (registros negativos) están incluidas en el total de ventas sin separación
-- El período de análisis es solo 1 año completo (2011), lo que limita el análisis de tendencias a largo plazo
 
 ---
 
