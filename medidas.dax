@@ -31,6 +31,8 @@ Crecimiento % Trimestre =
 AC Ventas =
     [Total Ventas]
 
+// Las medidas PY son un escenario simulado: ventas actuales por un factor fijo, no datos del año anterior.
+// Las variaciones ∆ y Δ que las usan tampoco describen el negocio.
 PY Ventas =
     VAR Factor = SWITCH(SELECTEDVALUE('Ventas'[Country]), "United Kingdom", 0.72, "Netherlands", 0.65, "EIRE", 0.68, "Germany", 0.75, "France", 0.70, "Australia", 0.60, "Switzerland", 0.63, "Spain", 0.67, "Belgium", 0.71, "Sweden", 0.58, 0.70)
     RETURN [AC Ventas] * Factor

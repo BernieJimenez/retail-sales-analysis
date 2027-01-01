@@ -24,7 +24,8 @@ def limpiar(crudo):
     """Devuelve (ventas, devoluciones), solo con filas que tienen cliente.
 
     Las facturas que empiezan por «C» son cancelaciones, con cantidad negativa.
-    Las filas con precio cero no son ventas y quedan fuera de las dos tablas.
+    Todas van a devoluciones, también si su precio es cero.
+    El resto de filas con precio o cantidad no positivos queda fuera de las dos tablas.
     """
     datos = crudo.dropna(subset=["CustomerID"]).copy()
     datos["CustomerID"] = datos["CustomerID"].astype(int)

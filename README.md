@@ -51,6 +51,11 @@ pytest
 
 Con `--db` y una URL de SQLAlchemy, las tablas `Ventas` y `Devoluciones` se cargan en una base de datos. El reporte de Power BI lee de SQL Server, base `RetailDB`.
 
+Antes de usar `--db`:
+
+- SQL Server necesita un driver que no está en `requirements.txt`, por ejemplo `pip install pyodbc`, además del driver ODBC de Microsoft.
+- Las tablas `Ventas` y `Devoluciones` que ya existan se reemplazan. La tabla `Ventas` que escribe el script no incluye devoluciones; la del archivo de Power BI sí. Para no mezclarlas, usa una base distinta de `RetailDB`.
+
 ## Fuente y licencia
 
 Datos: Chen, D. (2015). *Online Retail*. UCI Machine Learning Repository, CC BY 4.0. Código: [MIT](LICENSE).
