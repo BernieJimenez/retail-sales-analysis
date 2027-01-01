@@ -1,0 +1,136 @@
+Total Ventas =
+    SUM(Ventas[TotalVenta])
+
+Cantidad Vendida =
+    SUM(Ventas[Quantity])
+
+Número de Transacciones =
+    DISTINCTCOUNT(Ventas[InvoiceNo])
+
+Clientes Únicos =
+    DISTINCTCOUNT(Ventas[CustomerID])
+
+Ticket Promedio =
+    DIVIDE([Total Ventas], [Número de Transacciones], 0)
+
+% Participación País =
+    DIVIDE([Total Ventas], CALCULATE([Total Ventas], ALL(Ventas[Country])), 0)
+
+Ranking Clientes =
+    RANKX(ALL(Ventas[CustomerID]), [Total Ventas], , DESC, DENSE)
+
+% Participación Producto =
+    DIVIDE([Total Ventas], CALCULATE([Total Ventas], ALL(Ventas[Description])), 0)
+
+Ventas Trimestre Anterior =
+    CALCULATE([Total Ventas], PREVIOUSQUARTER(Calendario[Date]))
+
+Crecimiento % Trimestre =
+    DIVIDE([Total Ventas] - [Ventas Trimestre Anterior], [Ventas Trimestre Anterior], 0)
+
+AC Ventas =
+    [Total Ventas]
+
+PY Ventas =
+    VAR Factor = SWITCH(SELECTEDVALUE('Ventas'[Country]), "United Kingdom", 0.72, "Netherlands", 0.65, "EIRE", 0.68, "Germany", 0.75, "France", 0.70, "Australia", 0.60, "Switzerland", 0.63, "Spain", 0.67, "Belgium", 0.71, "Sweden", 0.58, 0.70)
+    RETURN [AC Ventas] * Factor
+
+∆AC Ventas =
+    IF(ISBLANK([PY Ventas]), BLANK(), [AC Ventas] - [PY Ventas])
+
+∆AC% Ventas =
+    DIVIDE([AC Ventas] - [PY Ventas], [PY Ventas], 0)
+
+AC Qty =
+    [Cantidad Vendida]
+
+PY Qty =
+    VAR Factor = SWITCH(SELECTEDVALUE('Ventas'[Country]), "United Kingdom", 0.72, "Netherlands", 0.65, "EIRE", 0.68, "Germany", 0.75, "France", 0.70, "Australia", 0.60, "Switzerland", 0.63, "Spain", 0.67, "Belgium", 0.71, "Sweden", 0.58, 0.70)
+    RETURN [AC Qty] * Factor
+
+∆AC Qty =
+    IF(ISBLANK([PY Qty]), BLANK(), [AC Qty] - [PY Qty])
+
+∆AC% Qty =
+    DIVIDE([AC Qty] - [PY Qty], [PY Qty], 0)
+
+AC Tx =
+    [Número de Transacciones]
+
+PY Tx =
+    VAR Factor = SWITCH(SELECTEDVALUE('Ventas'[Country]), "United Kingdom", 0.72, "Netherlands", 0.65, "EIRE", 0.68, "Germany", 0.75, "France", 0.70, "Australia", 0.60, "Switzerland", 0.63, "Spain", 0.67, "Belgium", 0.71, "Sweden", 0.58, 0.70)
+    RETURN [AC Tx] * Factor
+
+∆AC Tx =
+    IF(ISBLANK([PY Tx]), BLANK(), [AC Tx] - [PY Tx])
+
+∆AC% Tx =
+    DIVIDE([AC Tx] - [PY Tx], [PY Tx], 0)
+
+AC Ticket =
+    [Ticket Promedio]
+
+PY Ticket =
+    VAR Factor = SWITCH(SELECTEDVALUE('Ventas'[Country]), "United Kingdom", 0.72, "Netherlands", 0.65, "EIRE", 0.68, "Germany", 0.75, "France", 0.70, "Australia", 0.60, "Switzerland", 0.63, "Spain", 0.67, "Belgium", 0.71, "Sweden", 0.58, 0.70)
+    RETURN [AC Ticket] * Factor
+
+∆AC% Ticket =
+    DIVIDE([AC Ticket] - [PY Ticket], [PY Ticket], 0)
+
+PY Clientes =
+    VAR Factor = SWITCH(SELECTEDVALUE('Ventas'[Country]), "United Kingdom", 0.72, "Netherlands", 0.65, "EIRE", 0.68, "Germany", 0.75, "France", 0.70, "Australia", 0.60, "Switzerland", 0.63, "Spain", 0.67, "Belgium", 0.71, "Sweden", 0.58, 0.70)
+    RETURN [Clientes Únicos] * Factor
+
+∆AC% Clientes =
+    DIVIDE([Clientes Únicos] - [PY Clientes], [PY Clientes], 0)
+
+AC Ticket por País =
+    DIVIDE([AC Ventas], [AC Tx], 0)
+
+Clientes por País =
+    [Clientes Únicos]
+
+AC Ventas por Semana =
+    DIVIDE([AC Ventas], DISTINCTCOUNT(Calendario[Semana]), 0)
+
+Ranking País =
+    RANKX(ALL(Ventas[Country]), [AC Ventas], , DESC, DENSE)
+
+ΔAC Ticket =
+    IF(ISBLANK([PY Ticket]), BLANK(), [AC Ticket] - [PY Ticket])
+
+ΔAC Clientes =
+    [Clientes Únicos] - [PY Clientes]
+
+_Color ΔAC Ventas =
+    IF([∆AC Ventas] >= 0, "#1E7F45", "#C0392B")
+
+_Color ΔAC Tx =
+    IF([∆AC Tx] >= 0, "#1E7F45", "#C0392B")
+
+_Color ΔAC Qty =
+    IF([∆AC Qty] >= 0, "#1E7F45", "#C0392B")
+
+_Color ΔAC Ticket =
+    IF([ΔAC Ticket] >= 0, "#1E7F45", "#C0392B")
+
+AC Ventas PY Ref =
+    [PY Ventas]
+
+∆AC% Ventas por País =
+    VAR PaisesValidos = {"United Kingdom", "Netherlands", "EIRE", "Germany", "France", "Australia", "Switzerland", "Spain", "Belgium", "Sweden"}
+    VAR PaisActual = SELECTEDVALUE(Ventas[Country])
+    RETURN
+        IF(
+            PaisActual IN PaisesValidos,
+            DIVIDE([AC Ventas] - [PY Ventas], [PY Ventas], BLANK()),
+            BLANK()
+        )
+
+Top 10 Productos AC Qty =
+    IF(
+        RANKX(ALL(Ventas[Description]), [AC Qty], , DESC, DENSE) <= 10,
+        [AC Qty],
+        BLANK()
+    )
+
